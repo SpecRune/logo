@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SpecRune · 羽翼 E2 比例校准</title>
+<style>
+:root{--ink:#242943;--soft:#58647e;--line:#d9deea;--accent:#12664e}*{box-sizing:border-box}body{margin:0;background:#f2f4f9;color:var(--ink);font:15px/1.55 -apple-system,BlinkMacSystemFont,"PingFang SC",system-ui,sans-serif;font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased}
+main{width:min(950px,92vw);margin:clamp(20px,6vh,68px) auto}header,nav,.metrics,.options,footer,.physical,.controls{display:flex;align-items:center}header,footer{justify-content:space-between;gap:16px;flex-wrap:wrap}header{margin:0 0 22px}h1{font-size:24px;letter-spacing:-.8px;font-weight:680;margin:0}h1 span{font-size:16px;letter-spacing:.3px;font-weight:550;color:var(--soft);margin-left:11px}nav{background:#e1e5ef;border-radius:13px;padding:4px;gap:4px}button{border:none;background:transparent;border-radius:10px;font:inherit;font-size:14px;color:var(--soft);padding:7px 18px;cursor:pointer}button[aria-pressed=true]{background:white;box-shadow:0 1px 3px #18203c17;color:var(--ink);font-weight:600}button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #578bf4;outline-offset:3px}
+article{display:grid;grid-template-columns:53% 47%;background:white;border:1px solid var(--line);border-radius:26px;overflow:hidden}
+figure{margin:0;background:#e5e9f3;padding:34px 30px;display:grid;place-items:center;gap:22px;align-content:center}.plate{width:min(100%,376px);position:relative;aspect-ratio:1}.plate img,.plate svg{width:100%;height:100%;position:absolute;inset:0}.plate svg{pointer-events:none;user-select:none}svg text{font-family:ui-monospace,"SF Mono",Menlo,monospace;font-size:38px;fill:#cfdef8;letter-spacing:1px}svg .color{fill:#8ef6cf}input{accent-color:var(--ink);margin:0;width:16px;height:16px}label{cursor:pointer;display:flex;align-items:center;gap:8px;font-size:14px;color:#39435c}.controls{gap:24px}
+section{align-self:center;padding:34px clamp(20px,4vw,54px)}.eyebrow{font-size:14px;font-weight:550;color:var(--soft)}#ratio{font:670 46px/1.15 -apple-system,BlinkMacSystemFont,system-ui,sans-serif;letter-spacing:-1.7px;font-variant-numeric:tabular-nums;margin:6px 0 12px}p{margin:10px 0;font-size:14px;color:var(--soft)}.metrics{justify-content:space-between;padding:15px 0;gap:12px;font-size:14px;border-bottom:1px solid #e2e6f0}.metrics b{font-size:15px;font-weight:590}strong{color:var(--accent);font-weight:620}
+.physical{margin-top:25px;gap:24px;align-items:flex-end}.physical div{text-align:center;font-size:12px;color:var(--soft)}.physical img{display:block;margin:auto auto 6px}footer{font-size:13px;color:var(--soft);margin:18px 3px}.options{gap:18px}a{color:#354d9f;text-decoration:none;font-weight:580}a:hover{text-decoration:underline}
+@media(max-width:820px){article{grid-template-columns:50% 50%}figure{padding:24px 16px}section{padding:24px 20px}#ratio{font-size:38px}.metrics{gap:6px}.metrics b{font-size:14px}.physical{gap:20px}}
+@media(max-width:700px){main{width:min(94%,500px);margin:16px auto}article{grid-template-columns:1fr}header{margin:0 2px 14px}nav{width:100%}button{flex:1}h1{font-size:22px}figure{padding:20px 18px;gap:16px}.plate{width:min(100%,310px)}section{padding:25px 22px}.physical{justify-content:space-between;gap:7px}footer{gap:10px;margin-bottom:32px}.controls{gap:16px}}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main>
+<header><h1>SpecRune<span>羽翼 E2</span></h1><nav aria-label="对照"><button id="original" aria-pressed="false">E2 原稿</button><button id="final" aria-pressed="true">黄金比例版</button></nav></header>
+<article>
+<figure>
+<div class="plate"><img id="hero" alt="三道米白羽片与薄荷绿完成勾" src="SpecRune-E2/PNG/SpecRune-E2-1024.png">
+<svg id="overlay" viewBox="0 0 1024 1024" aria-hidden="true"></svg>
+</div>
+<div class="controls"><label><input id="lines" checked type="checkbox">尺寸标注</label><label id="darkLabel"><input id="dark" type="checkbox">深色外观</label></div>
+</figure>
+<section>
+<div class="eyebrow">主图形宽高比</div>
+<div id="ratio" aria-live="polite"></div>
+<p id="detail"></p>
+<div class="metrics"><span>宽 ÷ 高</span><b id="wh"></b></div>
+<div class="metrics"><span>羽片厚度 ÷ 间距</span><b id="tg"></b></div>
+<div class="metrics"><span>左右留白</span><b id="margins"></b></div>
+<div class="physical"></div>
+</section>
+</article>
+<footer><span>以 1024 × 1024 矢量画布为准，标注按实际轮廓计算。</span><div class="options"><a id="icns" download>ICNS</a><a id="svg" download>SVG</a><a id="png" download>PNG</a></div></footer>
+</main>
+<script>
+const measured={
+  "original": {
+    "x0": 136,
+    "y0": 279.619,
+    "x1": 877.3636363636364,
+    "y1": 744.381,
+    "width": 741.3636363636364,
+    "height": 464.76199999999994,
+    "ratio": 1.5951468415310126,
+    "t": [
+      109.71599999999995,
+      109.71599999999995,
+      109.71600000000001
+    ],
+    "g": [
+      67.80700000000002,
+      67.80700000000002
+    ],
+    "inner": [
+      1.6180630318403693,
+      1.6180630318403693
+    ],
+    "boxes": [
+      [
+        136,
+        279.619,
+        587.4086626686656,
+        389.335
+      ],
+      [
+        136,
+        457.142,
+        486.6470610693677,
+        566.858
+      ],
+      [
+        136,
+        634.665,
+        394.6470610693677,
+        744.381
+      ],
+      [
+        482.66666666666663,
+        382,
+        877.3636363636364,
+        737.5135135135135
+      ]
+    ]
+  },
+  "final": {
+    "x0": 136,
+    "y0": 279.61922023,
+    "x1": 887.9999999996364,
+    "y1": 744.38077977,
+    "width": 751.9999999996364,
+    "height": 464.76155954,
+    "ratio": 1.6180339887488373,
+    "t": [
+      109.71532137999998,
+      109.71532137999998,
+      109.71532137999998
+    ],
+    "g": [
+      67.80779770000004,
+      67.80779770000004
+    ],
+    "inner": [
+      1.6180339887369608,
+      1.6180339887369608
+    ],
+    "boxes": [
+      [
+        136,
+        279.61922023,
+        587.4084657110228,
+        389.33454161
+      ],
+      [
+        136,
+        457.14233931,
+        486.6469061715572,
+        566.85766069
+      ],
+      [
+        136,
+        634.66545839,
+        394.6469061715572,
+        744.38077977
+      ],
+      [
+        482.66666666666663,
+        367.227272727,
+        887.9999999996364,
+        737.5135135135135
+      ]
+    ]
+  }
+}
+const $=id=>document.getElementById(id)
+let current='final'
+const num=(v,d=2)=>v.toFixed(d).replace(/\.00$/,'')
+const show=()=>{
+ const old=current==='original',dark=!old&&$('dark').checked
+ const entry=measured[current],{x0,x1,y0,y1,width,height,ratio,t,g}=entry
+ $('original').setAttribute('aria-pressed',String(old));$('final').setAttribute('aria-pressed',String(!old))
+ const kind=dark?'-Dark':'', name='SpecRune-E2'+kind
+ const pic=n=>old?'Reference/E2-original-1024.png':'SpecRune-E2/PNG/'+name+'-'+n+'.png'
+ $('hero').src=pic(1024)
+ $('ratio').textContent=ratio.toFixed(4)+' ∶ 1'
+ $('detail').innerHTML=old?'羽片厚度与间距接近黄金比例。主图形宽高比较目标值低 1.41%。':'绿勾沿原来的斜边向外延伸。主图形宽高比和羽片厚度与间距之比<strong>均为黄金比例</strong>。'
+ $('wh').textContent=num(width)+' ÷ '+num(height)
+ $('tg').textContent=num(t[0])+' ÷ '+num(g[0])
+ $('margins').textContent='左 '+num(x0)+'　右 '+num(1024-x1)
+ $('icns').href='SpecRune-E2/'+name+'.icns'
+ $('icns').hidden=old;$('darkLabel').hidden=old
+ $('svg').href=old?'Reference/E2-original.svg':'SpecRune-E2/SVG/'+name+'.svg'
+ $('png').href=pic(1024)
+ const sample=document.querySelector('.physical');sample.innerHTML=''
+ for(const size of [64,48,32,16]){
+   const item=document.createElement('div')
+   item.innerHTML='<img width="'+size+'" height="'+size+'" src="'+pic(size)+'" alt="">'+size+' px'
+   sample.append(item)
+ }
+ const right=x1,xx=x0,top=y0,low=y1,boxTop=top-72,boxMid=(low+top)/2
+ $('overlay').innerHTML='<g stroke="#b8cdfb" fill="none" stroke-width="2.5"><rect x="'+x0+'" y="'+top+'" width="'+width+'" height="'+height+'" opacity=".88" stroke-dasharray="9 7"/><path d="M'+xx+' '+(top-12)+'V'+(boxTop-14)+' M'+right+' '+(top-12)+'V'+(boxTop-14)+' M'+xx+' '+boxTop+'H'+right+' M'+(xx-11)+' '+top+'H75 M'+(xx-11)+' '+low+'H75 M88 '+top+'V'+low+'"/></g><text x="'+((x0+x1)/2)+'" y="'+(boxTop-23)+'" text-anchor="middle">'+num(width)+'</text><text transform="translate(62 '+boxMid+') rotate(-90)" text-anchor="middle">'+num(height)+'</text>'
+ $('overlay').style.display=$('lines').checked?'':'none'
+}
+$('lines').onchange=$('dark').onchange=show
+for(let id of ['original','final'])$(id).onclick=()=>{current=id;show()}
+show()
+</script>
+</body></html>
