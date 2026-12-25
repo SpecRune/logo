@@ -20,7 +20,13 @@
 
 ## 文件
 
-- [Icon Composer 设计文件](./SpecRune-E2/SpecRune-E2.icon) 包含羽片和绿勾两个可编辑的矢量图层，支持默认与深色外观。
-- [默认 ICNS](./SpecRune-E2/SpecRune-E2.icns) 和 [深色 ICNS](./SpecRune-E2/SpecRune-E2-Dark.icns) 各含 10 个标准图像条目。
-- [SVG](./SpecRune-E2/SVG/) 包含直角满版与透明底图形。[PNG](./SpecRune-E2/PNG/) 包含 16 至 1024 像素的系统图标预览。
-- [原稿](./Reference/E2-original.svg) 保留初始 E2 路径和配色。
+两个版本各占一个目录，文件命名与结构一致，切换目录即可替换整套标识。
+
+- [`v1/`](./v1/)：E2 原稿，保留初始路径与配色，其余尺寸、深色配色和 ICNS 由原稿矢量生成。
+- [`v2/`](./v2/)：黄金比例版，包含 `Appearances/` 下 macOS 的 Clear 与 Tinted 外观渲染。
+
+每个版本包含：
+
+- [Icon Composer 设计文件](./v2/SpecRune-E2.icon) 包含羽片和绿勾两个可编辑的矢量图层，支持默认与深色外观（[v1](./v1/SpecRune-E2.icon)）。
+- [默认 ICNS](./v2/SpecRune-E2.icns) 和 [深色 ICNS](./v2/SpecRune-E2-Dark.icns) 各含 10 个标准图像条目；v1 的 [默认 ICNS](./v1/SpecRune-E2.icns) 和 [深色 ICNS](./v1/SpecRune-E2-Dark.icns) 各含 8 个 PNG 图像条目。
+- `SVG/` 包含直角满版与透明底图形（[v1](./v1/SVG/)、[v2](./v2/SVG/)）；`PNG/` 包含 16 至 1024 像素的系统图标预览（[v1](./v1/PNG/)、[v2](./v2/PNG/)）。
