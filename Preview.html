@@ -21,7 +21,7 @@ section{align-self:center;padding:34px clamp(20px,4vw,54px)}.eyebrow{font-size:1
 <header><h1>SpecRune<span>羽翼 E2</span></h1><nav aria-label="对照"><button id="original" aria-pressed="false">E2 原稿</button><button id="final" aria-pressed="true">黄金比例版</button></nav></header>
 <article>
 <figure>
-<div class="plate"><img id="hero" alt="三道米白羽片与薄荷绿完成勾" src="v2/PNG/SpecRune-E2-1024.png">
+<div class="plate"><img id="hero" alt="三道米白羽片与薄荷绿完成勾" src="v2/golden-ratio/PNG/SpecRune-E2-1024.png">
 <svg id="overlay" viewBox="0 0 1024 1024" aria-hidden="true"></svg>
 </div>
 <div class="controls"><label><input id="lines" checked type="checkbox">尺寸标注</label><label id="darkLabel"><input id="dark" type="checkbox">深色外观</label></div>
@@ -144,7 +144,7 @@ const show=()=>{
  const old=current==='original',dark=!old&&$('dark').checked
  const entry=measured[current],{x0,x1,y0,y1,width,height,ratio,t,g}=entry
  $('original').setAttribute('aria-pressed',String(old));$('final').setAttribute('aria-pressed',String(!old))
- const kind=dark?'-Dark':'', name='SpecRune-E2'+kind, ver=old?'v1':'v2'
+ const kind=dark?'-Dark':'', name='SpecRune-E2'+kind, ver=old?'v2/original':'v2/golden-ratio'
  const pic=n=>ver+'/PNG/'+name+'-'+n+'.png'
  $('hero').src=pic(1024)
  $('ratio').textContent=ratio.toFixed(4)+' ∶ 1'

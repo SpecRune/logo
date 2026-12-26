@@ -20,13 +20,13 @@
 
 ## 文件
 
-两个版本各占一个目录，文件命名与结构一致，切换目录即可替换整套标识。
+- [`v1/`](./v1/)：最初的 SpecRune 品牌标识，按首个提交原样保留，含 [preview.html](./v1/preview.html)、mark、lockup 与 favicon。
+- [`v2/`](./v2/)：羽翼 E2，内含两个子版本：
+  - [`v2/original/`](./v2/original/)：E2 原稿，保留初始路径与配色，其余尺寸、深色配色和 ICNS 由原稿矢量生成。
+  - [`v2/golden-ratio/`](./v2/golden-ratio/)：黄金比例版，另含 `Appearances/` 下 macOS 的 Clear 与 Tinted 外观渲染。
 
-- [`v1/`](./v1/)：E2 原稿，保留初始路径与配色，其余尺寸、深色配色和 ICNS 由原稿矢量生成。
-- [`v2/`](./v2/)：黄金比例版，包含 `Appearances/` 下 macOS 的 Clear 与 Tinted 外观渲染。
+两个子版本文件命名与结构一致，切换目录即可替换整套标识。每个子版本包含：
 
-每个版本包含：
-
-- [Icon Composer 设计文件](./v2/SpecRune-E2.icon) 包含羽片和绿勾两个可编辑的矢量图层，支持默认与深色外观（[v1](./v1/SpecRune-E2.icon)）。
-- [默认 ICNS](./v2/SpecRune-E2.icns) 和 [深色 ICNS](./v2/SpecRune-E2-Dark.icns) 各含 10 个标准图像条目；v1 的 [默认 ICNS](./v1/SpecRune-E2.icns) 和 [深色 ICNS](./v1/SpecRune-E2-Dark.icns) 各含 8 个 PNG 图像条目。
-- `SVG/` 包含直角满版与透明底图形（[v1](./v1/SVG/)、[v2](./v2/SVG/)）；`PNG/` 包含 16 至 1024 像素的系统图标预览（[v1](./v1/PNG/)、[v2](./v2/PNG/)）。
+- [Icon Composer 设计文件](./v2/golden-ratio/SpecRune-E2.icon) 包含羽片和绿勾两个可编辑的矢量图层，支持默认与深色外观（[原稿](./v2/original/SpecRune-E2.icon)）。
+- [默认 ICNS](./v2/golden-ratio/SpecRune-E2.icns) 和 [深色 ICNS](./v2/golden-ratio/SpecRune-E2-Dark.icns) 各含 10 个标准图像条目；原稿版 [默认 ICNS](./v2/original/SpecRune-E2.icns) 和 [深色 ICNS](./v2/original/SpecRune-E2-Dark.icns) 各含 8 个 PNG 图像条目。
+- `SVG/` 包含直角满版与透明底图形（[原稿](./v2/original/SVG/)、[黄金比例版](./v2/golden-ratio/SVG/)）；`PNG/` 包含 16 至 1024 像素的系统图标预览（[原稿](./v2/original/PNG/)、[黄金比例版](./v2/golden-ratio/PNG/)）。
