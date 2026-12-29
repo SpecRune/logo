@@ -2,15 +2,15 @@
 
 SpecRune 的两套品牌资产：`v1/` 保留最初的印章标识，`v2/` 为羽翼 E2。v2 内含原稿与黄金比例版两套可直接替换的完整资源，并提供横向 lockup 锁排。
 
-[打开 v2 预览](./v2/Preview.html) · [查看 v2 尺寸图](./v2/Proportions.png) · [打开 v1 预览](./v1/preview.html)
+[打开 v2 预览](./v2/preview.html) · [打开 v1 预览](./v1/preview.html)
 
 ## 版本一览
 
 | 版本 | 位置 | 说明 |
 | --- | --- | --- |
 | 初版标识 | [`v1/`](./v1/) | 八角石板、三条刻痕与绿色完成勾，按最初设计保留，仅提供 SVG 与预览页。 |
-| 羽翼 E2 · 原稿 | [`v2/original/`](./v2/original/) | 保留 E2 初始路径与配色，其余尺寸图标、深色外观和 ICNS 由矢量生成。 |
-| 羽翼 E2 · 黄金比例版 | [`v2/golden-ratio/`](./v2/golden-ratio/) | 延长绿勾斜边，使主图形宽高比与羽片间距比同时贴合黄金比例；另含 macOS Clear / Tinted 外观渲染。 |
+| 羽翼 E2 · 原稿 | [`v2/original/`](./v2/original/) | 保留 E2 初始路径与配色。 |
+| 羽翼 E2 · 黄金比例版 | [`v2/golden-ratio/`](./v2/golden-ratio/) | 延长绿勾斜边，使主图形宽高比与羽片间距比同时贴合黄金比例。 |
 
 v2 的两个子版本目录结构、文件命名和画布尺寸完全一致，选定版本后整套替换目录即可。
 
@@ -29,36 +29,32 @@ v2 的两个子版本目录结构、文件命名和画布尺寸完全一致，�
 │   ├── specrune-lockup-dark.svg
 │   └── favicon.svg
 └── v2/
-    ├── Preview.html
-    ├── Proportions.png
+    ├── preview.html
     ├── original/
-    │   ├── SpecRune-E2.icon
-    │   ├── SpecRune-E2.icns
-    │   ├── SpecRune-E2-Dark.icns
-    │   ├── SVG/
-    │   └── PNG/
+    │   ├── SpecRune-E2.svg
+    │   ├── SpecRune-E2-Dark.svg
+    │   ├── SpecRune-E2-Mark.svg
+    │   ├── SpecRune-E2-Dark-Mark.svg
+    │   ├── SpecRune-E2-Lockup.svg
+    │   └── SpecRune-E2-Dark-Lockup.svg
     └── golden-ratio/
-        ├── SpecRune-E2.icon
-        ├── SpecRune-E2.icns
-        ├── SpecRune-E2-Dark.icns
-        ├── SVG/
-        ├── PNG/
-        └── Appearances/
+        ├── SpecRune-E2.svg
+        ├── SpecRune-E2-Dark.svg
+        ├── SpecRune-E2-Mark.svg
+        ├── SpecRune-E2-Dark-Mark.svg
+        ├── SpecRune-E2-Lockup.svg
+        └── SpecRune-E2-Dark-Lockup.svg
 ```
 
 ### v2 每个子版本包含
 
 | 路径 | 内容 |
 | --- | --- |
-| `SpecRune-E2.icon` | Icon Composer 设计文件，含羽片、绿勾两个可编辑矢量图层，支持默认与深色外观。 |
-| `SpecRune-E2.icns` / `SpecRune-E2-Dark.icns` | 默认与深色 macOS 图标。原稿版各含 8 个 PNG 图像条目，黄金比例版各含 10 个标准图像条目。 |
-| `SVG/` | 6 个矢量文件：满版图标、透明底图形与横向锁排，各有默认、深色两版。 |
-| `PNG/` | 默认与深色各 8 个尺寸：16、32、48、64、128、256、512、1024 像素，共 16 个文件。 |
-| `Appearances/` | 仅黄金比例版提供：`ClearLight.png`、`ClearDark.png`、`TintedLight.png`、`TintedDark.png`。 |
+| `*.svg` | 6 个矢量文件：满版图标、透明底图形与横向锁排，各有默认、深色两版。 |
 
 ### v2 SVG 文件
 
-以下文件在 `v2/original/SVG/` 与 `v2/golden-ratio/SVG/` 中同名存在：
+以下文件在 `v2/original/` 与 `v2/golden-ratio/` 中同名存在：
 
 | 文件 | 用途 |
 | --- | --- |
@@ -102,9 +98,9 @@ v2 的锁排参考 v1 的左右分区：图标在左、SpecRune 字标在右。�
 | 羽片厚度与间距比 | 1.618063 | 1.618034 |
 | 左右留白 | 136 / 146.64 | 136 / 136 |
 
-黄金比例版的三条羽片等厚，每条约 109.71532，两处间距约 67.80780，上下留白各约 279.61922。几何比例以 SVG 为准，小尺寸 PNG 的边界会受像素取样影响。应用外框保持正方形，圆角由 macOS 提供；以上比例只描述主图形外接矩形与羽片间距。
+黄金比例版的三条羽片等厚，每条约 109.71532，两处间距约 67.80780，上下留白各约 279.61922。几何比例以 SVG 为准。应用外框保持正方形，圆角由 macOS 提供；以上比例只描述主图形外接矩形与羽片间距。
 
 ## 预览页
 
-- [v2/Preview.html](./v2/Preview.html)：在 E2 原稿与黄金比例版之间切换，查看比例标注、深色外观、尺寸样例与两版横向锁排，并可下载 ICNS、SVG、PNG 与浅色锁排。
+- [v2/preview.html](./v2/preview.html)：在 E2 原稿与黄金比例版之间切换，查看比例标注、深色外观、尺寸样例与两版横向锁排，并可下载 SVG 图标与横向锁排。
 - [v1/preview.html](./v1/preview.html)：最初的品牌标识、刻痕说明与浅色、深色锁排。

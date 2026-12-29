@@ -22,7 +22,7 @@ section{align-self:center;padding:34px clamp(20px,4vw,54px)}.eyebrow{font-size:1
 <header><h1>SpecRune<span>羽翼 E2</span></h1><nav aria-label="对照"><button id="original" aria-pressed="false">E2 原稿</button><button id="final" aria-pressed="true">黄金比例版</button></nav></header>
 <article>
 <figure>
-<div class="plate"><img id="hero" alt="三道米白羽片与薄荷绿完成勾" src="golden-ratio/PNG/SpecRune-E2-1024.png">
+<div class="plate"><img id="hero" alt="三道米白羽片与薄荷绿完成勾" src="golden-ratio/SpecRune-E2.svg">
 <svg id="overlay" viewBox="0 0 1024 1024" aria-hidden="true"></svg>
 </div>
 <div class="controls"><label><input id="lines" checked type="checkbox">尺寸标注</label><label id="darkLabel"><input id="dark" type="checkbox">深色外观</label></div>
@@ -40,11 +40,11 @@ section{align-self:center;padding:34px clamp(20px,4vw,54px)}.eyebrow{font-size:1
 <section class="lockup-panel" aria-label="横向锁排">
 <div class="lockup-title"><div><div class="eyebrow">横向锁排 · Lockup</div><p>羽翼 E2 与 SpecRune 字标，沿用对应版本的轮廓与配色。</p></div></div>
 <div class="lockup-grid">
-<div class="lockup-sample surface-light"><img id="lockupDefault" alt="SpecRune 羽翼 E2 浅色锁排" src="golden-ratio/SVG/SpecRune-E2-Lockup.svg"><span>浅色外观 · #FFF7E5</span></div>
-<div class="lockup-sample surface-dark"><img id="lockupDark" alt="SpecRune 羽翼 E2 深色锁排" src="golden-ratio/SVG/SpecRune-E2-Dark-Lockup.svg"><span>深色外观 · #12172E</span></div>
+<div class="lockup-sample surface-light"><img id="lockupDefault" alt="SpecRune 羽翼 E2 浅色锁排" src="golden-ratio/SpecRune-E2-Lockup.svg"><span>浅色外观 · #FFF7E5</span></div>
+<div class="lockup-sample surface-dark"><img id="lockupDark" alt="SpecRune 羽翼 E2 深色锁排" src="golden-ratio/SpecRune-E2-Dark-Lockup.svg"><span>深色外观 · #12172E</span></div>
 </div>
 </section>
-<footer><span>以 1024 × 1024 矢量画布为准，标注按实际轮廓计算。</span><div class="options"><a id="icns" download>ICNS</a><a id="svg" download>SVG</a><a id="lockup" download>Lockup</a><a id="png" download>PNG</a></div></footer>
+<footer><span>以 1024 × 1024 矢量画布为准，标注按实际轮廓计算。</span><div class="options"><a id="svg" download>SVG</a><a id="lockup" download>Lockup</a></div></footer>
 </main>
 <script>
 const measured={
@@ -153,23 +153,21 @@ const show=()=>{
  const entry=measured[current],{x0,x1,y0,y1,width,height,ratio,t,g}=entry
  $('original').setAttribute('aria-pressed',String(old));$('final').setAttribute('aria-pressed',String(!old))
  const kind=dark?'-Dark':'', name='SpecRune-E2'+kind, ver=old?'original':'golden-ratio'
- const pic=n=>ver+'/PNG/'+name+'-'+n+'.png'
- $('hero').src=pic(1024)
+ const asset=ver+'/'+name+'.svg'
+ $('hero').src=asset
  $('ratio').textContent=ratio.toFixed(4)+' ∶ 1'
  $('detail').innerHTML=old?'羽片厚度与间距接近黄金比例。主图形宽高比较目标值低 1.41%。':'绿勾沿原来的斜边向外延伸。主图形宽高比和羽片厚度与间距之比<strong>均为黄金比例</strong>。'
  $('wh').textContent=num(width)+' ÷ '+num(height)
  $('tg').textContent=num(t[0])+' ÷ '+num(g[0])
  $('margins').textContent='左 '+num(x0)+'　右 '+num(1024-x1)
- $('icns').href=ver+'/'+name+'.icns'
- $('svg').href=ver+'/SVG/'+name+'.svg'
- $('png').href=pic(1024)
- $('lockupDefault').src=ver+'/SVG/SpecRune-E2-Lockup.svg'
- $('lockupDark').src=ver+'/SVG/SpecRune-E2-Dark-Lockup.svg'
- $('lockup').href=ver+'/SVG/SpecRune-E2-Lockup.svg'
+ $('svg').href=asset
+ $('lockupDefault').src=ver+'/SpecRune-E2-Lockup.svg'
+ $('lockupDark').src=ver+'/SpecRune-E2-Dark-Lockup.svg'
+ $('lockup').href=ver+'/SpecRune-E2-Lockup.svg'
  const sample=document.querySelector('.physical');sample.innerHTML=''
  for(const size of [64,48,32,16]){
    const item=document.createElement('div')
-   item.innerHTML='<img width="'+size+'" height="'+size+'" src="'+pic(size)+'" alt="">'+size+' px'
+   item.innerHTML='<img width="'+size+'" height="'+size+'" src="'+asset+'" alt="">'+size+' px'
    sample.append(item)
  }
  const right=x1,xx=x0,top=y0,low=y1,boxTop=top-72,boxMid=(low+top)/2
